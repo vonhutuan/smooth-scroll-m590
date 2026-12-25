@@ -31,11 +31,11 @@ A lightweight, zero-dependency Windows system tray utility that turns the Logite
 ## Tuning (`config.ini`)
 - `TargetHz` — animation frame rate (default `120`).
 - `BaseSpeed` — scroll distance multiplier for slow, deliberate notches (default `0.55`).
-- `FlickGain` — extra kinetic momentum boost scaled by wheel spin speed (default `3.8`).
-- `SlowFriction` — damping for slow nudges; higher = crisper stop (default `11.5`).
-- `FlickFriction` — damping for fast flicks; lower = longer trackpad-style glide (default `2.6`).
+- `FlickGain` — extra kinetic momentum boost scaled by wheel spin speed (default `3.4`).
+- `SlowFriction` — damping for slow nudges; higher = crisper stop (default `13.5`).
+- `FlickFriction` — damping for fast flicks; lower = longer trackpad-style glide (default `4.2`).
 - `AttackRate` — how quickly each notch ramps into velocity for a soft launch (default `32.0`).
-- `StopVelocity` — velocity threshold where the gentle inertia tail finishes cleanly (default `8.0`).
+- `StopVelocity` — velocity threshold where the gentle inertia tail finishes cleanly (default `12.0`).
 - `SmoothHorizontal` — also smooth tilt/horizontal wheel scrolling (default `true`).
 - `ExcludedProcesses` — comma-separated list of app names to skip (e.g., `cs2, valorant, blender.exe`).
 

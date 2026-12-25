@@ -21,11 +21,11 @@ namespace SmoothScrollM590
         public bool SmoothHorizontal = true;
         public int TargetHz = 120;
         public double BaseSpeed = 0.55;
-        public double FlickGain = 3.8;
-        public double SlowFriction = 11.5;
-        public double FlickFriction = 2.6;
+        public double FlickGain = 3.4;
+        public double SlowFriction = 13.5;
+        public double FlickFriction = 4.2;
         public double AttackRate = 32.0;
-        public double StopVelocity = 8.0;
+        public double StopVelocity = 12.0;
         public string ExcludedProcesses = string.Empty;
 
         public SmoothConfig Clone()
@@ -51,31 +51,31 @@ namespace SmoothScrollM590
             {
                 Preset = "Snappy";
                 BaseSpeed = 0.65;
-                FlickGain = 2.6;
-                SlowFriction = 15.0;
-                FlickFriction = 5.0;
+                FlickGain = 2.5;
+                SlowFriction = 16.5;
+                FlickFriction = 6.5;
                 AttackRate = 45.0;
-                StopVelocity = 10.0;
+                StopVelocity = 14.0;
             }
             else if (string.Equals(presetName, "Silky", StringComparison.OrdinalIgnoreCase))
             {
                 Preset = "Silky";
                 BaseSpeed = 0.60;
-                FlickGain = 4.5;
-                SlowFriction = 8.5;
-                FlickFriction = 1.9;
+                FlickGain = 4.2;
+                SlowFriction = 10.0;
+                FlickFriction = 2.8;
                 AttackRate = 26.0;
-                StopVelocity = 6.0;
+                StopVelocity = 8.0;
             }
             else
             {
                 Preset = "Trackpad";
                 BaseSpeed = 0.55;
-                FlickGain = 3.8;
-                SlowFriction = 11.5;
-                FlickFriction = 2.6;
+                FlickGain = 3.4;
+                SlowFriction = 13.5;
+                FlickFriction = 4.2;
                 AttackRate = 32.0;
-                StopVelocity = 8.0;
+                StopVelocity = 12.0;
             }
         }
 
@@ -263,7 +263,7 @@ namespace SmoothScrollM590
         private double _pendingImpulse;
         private double _velocity;
         private double _carry;
-        private double _activeFriction = 11.5;
+        private double _activeFriction = 13.5;
         private double _smoothedRate;
         private long _lastInputTicks;
         private int _lastSign;
@@ -629,13 +629,13 @@ namespace SmoothScrollM590
             {
                 return "expected exact sum " + expectedTotal + ", got " + total;
             }
-            if (maxFrame > 6)
+            if (maxFrame > 7)
             {
                 return "peak single frame too high: " + maxFrame;
             }
-            if (frames > 65)
+            if (frames > 55)
             {
-                return "expected crisp settle <= 65 frames, got " + frames;
+                return "expected crisp settle <= 55 frames, got " + frames;
             }
             return null;
         }
@@ -705,6 +705,10 @@ namespace SmoothScrollM590
             if (fastCoastFrames <= slowFrames * 2.5)
             {
                 return "fast flick coast (" + fastCoastFrames + ") did not exceed 2.5x slow frames (" + (slowFrames * 2.5) + ")";
+            }
+            if (fastCoastFrames > 190)
+            {
+                return "expected tighter fast flick coast <= 190 frames, got " + fastCoastFrames;
             }
             return null;
         }
